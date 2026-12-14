@@ -59,9 +59,12 @@ h3{font-size:clamp(26px,2.55vw,36px);margin-bottom:16px}
 .screen strong{font-size:clamp(16px,1.55vw,22px);letter-spacing:-.05em}
 .screen b{padding:3px 9px;color:#39581f;border-radius:50px;background:#e4f6d5;font-size:10px}
 .screen small{color:#586052;font-size:11px;display:block;margin:1px 0 16px}
-.event{border-top:1px solid #e1e5df;padding:9px 0;font-weight:600}
-.event span:before{content:"";display:inline-block;background:#7bb255;width:7px;height:7px;border-radius:50%;margin-right:8px}
-.event time{font:11px var(--mono);color:#596557}
+.balance{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr;align-items:center;gap:4px;border-top:1px solid #e1e5df;padding:9px 0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.balance span:first-child{text-align:left}
+.balance.heading{color:#526458;font-size:11px}
+.window .bar{background:#133b33}
+.demo-note{display:block;margin-top:15px;color:var(--muted)}
+.feature .actions{margin-top:0;flex-wrap:wrap;gap:18px 25px}
 .meta{font-size:11px;margin-bottom:15px}
 .copy{color:var(--muted);font-size:17px;max-width:58ch}
 .tags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:22px 0 28px;list-style:none}
@@ -100,7 +103,7 @@ section{padding:42px 0 48px}.title{margin-bottom:28px;gap:13px}.num{font-size:12
 .jobs article{gap:13px;padding:24px 0}.jobs h3{font-size:22px;margin:0 0 5px}.jobs .meta{margin-bottom:6px}.tags{margin:15px 0 22px}.meta{margin-bottom:10px}summary{font-size:16px}
 }
 @media(max-width:510px){
-.brand span{display:none}nav{gap:clamp(13px,4.6vw,23px);font-size:13px}.label{font-size:11px}.art{width:106%;margin-left:-3%}.actions{gap:19px}.btn{gap:10px}.screen strong{font-size:16px}.screen{padding:5%}.event time{font-size:10px}.window{font-size:11px}.mock{padding:7%}.bar{font-size:12px}.jobs small{font-size:13px}dl div{grid-template-columns:28% 1fr;font-size:15px}
+.brand span{display:none}nav{gap:clamp(13px,4.6vw,23px);font-size:13px}.label{font-size:11px}.art{width:106%;margin-left:-3%}.actions{gap:19px}.btn{gap:10px}.screen strong{font-size:16px}.screen{padding:5%}.balance,.balance.heading{font-size:clamp(9px,2.65vw,12px)}.window{font-size:11px}.mock{padding:7%}.bar{font-size:12px}.jobs small{font-size:13px}dl div{grid-template-columns:28% 1fr;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate{animation:none}.btn{transition:none}}
 </style>
@@ -192,30 +195,35 @@ section{padding:42px 0 48px}.title{margin-bottom:28px;gap:13px}.num{font-size:12
 <section id="work" aria-labelledby="work-title">
 <div class="title"><span class="num">01 /</span><h2 id="work-title">Selected work</h2></div>
 <article class="feature">
-<div class="mock" role="img" aria-label="Illustrative campaign timeline with three events, sorted newest first">
+<div class="mock" role="img" aria-label="Sample StockRoom Manager balances for pieces, boxes and cartons">
 <div class="window">
-<div class="bar row">Campaign Tracker<span>•••</span></div>
+<div class="bar row">StockRoom Manager<span>•••</span></div>
 <div class="screen">
-<div class="row"><strong>Spring product launch</strong><b>3 events</b></div>
-<small>1 – 30 April 2026 &nbsp; · &nbsp; UTC</small>
-<div class="row event"><span>Link clicked</span><time>05 Apr, 10:19</time></div>
-<div class="row event"><span>Email opened</span><time>05 Apr, 10:15</time></div>
-<div class="row event"><span>Email sent</span><time>05 Apr, 09:00</time></div>
+<div class="row"><strong>Current stock</strong><b>6 items</b></div>
+<small>On-hand quantities by item and unit</small>
+<div class="balance heading"><span>Item</span><span>Pieces</span><span>Boxes</span><span>Cartons</span></div>
+<div class="balance"><span>Bubble mailers</span><span>48</span><span>4</span><span>1</span></div>
+<div class="balance"><span>Packing tape</span><span>24</span><span>6</span><span>2</span></div>
+<div class="balance"><span>Shipping labels</span><span>120</span><span>8</span><span>3</span></div>
 </div></div></div>
 <div>
-<p class="meta">Full stack application</p>
-<h3>Campaign Tracker</h3>
-<p class="copy">A marketing team can create a campaign, record up to 20 events, and look up the timeline by ID. I built the Angular form and the ASP.NET Core API that saves the campaign and its events together.</p>
-<ul class="tags"><li>Angular 21</li><li>ASP.NET Core 10</li><li>EF Core</li><li>SQLite</li></ul>
-<a class="link" href="https://github.com/Siimmmon/CampaignTracker">View repository <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+<p class="meta">Inventory management</p>
+<h3>StockRoom Manager</h3>
+<p class="copy">I built this app so a team can check what’s on the shelf without recounting it. Staff record stock as it comes in or goes out. Managers can see who made each change and how much stock remained.</p>
+<ul class="tags"><li>React</li><li>C#</li><li>ASP.NET Core</li><li>SQLite</li></ul>
+<div class="actions">
+<a class="btn" href="./stockroom/">Try demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="link" href="https://github.com/Siimmmon/siimmmon.github.io/tree/main/stockroom">View source <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+</div>
+<small class="demo-note">The demo uses sample stock. Reload to reset it.</small>
 </div>
 </article>
-<details><summary>How the timeline handles dates and sorting</summary>
+<details><summary>How stock changes are recorded</summary>
 <div class="notes">
-<div><p>What happens to a click at 10 p.m. on the final day? The API accepts it when the campaign ends on that calendar date in UTC. If the caller supplies a precise end time, that time becomes the cutoff.</p>
-<a href="https://github.com/Siimmmon/CampaignTracker#api">Read the API example ↗</a></div>
-<div><p>Two events can arrive with the same timestamp. I sort by timestamp and then by event ID so the order stays consistent across requests. EF Core fetches the campaign and its events in one read-only query.</p>
-<a href="https://github.com/Siimmmon/CampaignTracker/blob/main/api/Controllers/CampaignsController.cs">Read the C# query ↗</a></div>
+<div><p><strong>Counting by unit.</strong> A packer can take three rolls of tape from the shelf without changing the number of sealed boxes. Each item has separate balances for pieces, boxes and cartons.</p>
+<a href="./stockroom/#history">Explore sample history ↗</a></div>
+<div><p><strong>Keeping a reliable history.</strong> In the full app, the .NET API rejects changes that would take stock below zero. SQLite saves the new balance and the history entry in one transaction, so both changes succeed or fail together.</p>
+<a href="https://github.com/Siimmmon/siimmmon.github.io/blob/main/stockroom/StockStore.cs">Read the C# code ↗</a></div>
 </div></details>
 </section>
 <section class="jobs" id="experience" aria-labelledby="jobs-title">
